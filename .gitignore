@@ -1,0 +1,67 @@
+# Visual Studio 使用者設定與快取
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# 建置輸出
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+artifacts/
+
+# NuGet 套件與產出
+packages/
+*.nupkg
+*.snupkg
+.nuget/
+
+# ASP.NET / IIS Express
+.vs/config/applicationhost.config
+IISExpress/
+*.publish.xml
+*.pubxml.user
+publish/
+App_Data/*.db-journal
+App_Data/*.db-shm
+App_Data/*.db-wal
+
+# 編譯器、測試與分析結果
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+BenchmarkDotNet.Artifacts/
+_ReSharper*/
+*.DotSettings.user
+.vscode/
+
+# 記錄與暫存檔
+*.log
+*.tmp
+*.temp
+*.bak
+*.cache
+~$*
+
+# 作業系統產生的檔案
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本機機密設定（若未來新增）
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.*.local.json
+
+# 保留專案需要的 SQLite 主資料庫
+!App_Data/totpsecret.db
