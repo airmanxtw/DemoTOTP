@@ -52,14 +52,17 @@ namespace DemoTOTP
                 if (secret == null)
                 {
                     var newSecret = KeyGeneration.GenerateRandomKey(20);
-                    var EncSSecret = new AESCryptoProvider().Encrypt(Base32Encoding.ToString(newSecret));
-                    FirstKeyHiddenField.Value = EncSSecret;
-                    secretImage.ImageUrl = string.Format("~/qrcode.ashx?secret={0}&uid={1}", FirstKeyHiddenField.Value, UserName.Text.ToLower());
+                    //var EncSSecret = new AESCryptoProvider().Encrypt(Base32Encoding.ToString(newSecret));                    
+                    Session["Secret"] = Base32Encoding.ToString(newSecret);
+                    //FirstKeyHiddenField.Value = Session["Secret"].ToString();
+                    //secretImage.ImageUrl = string.Format("~/qrcode.ashx?secret={0}&uid={1}", FirstKeyHiddenField.Value, UserName.Text.ToLower());
+                    secretImage.ImageUrl = string.Format("~/qrcode.ashx?uid={0}", UserName.Text.ToLower());
                     MultiView1.ActiveViewIndex = 1;
                 }
                 else
                 {
-                    FirstKeyHiddenField.Value = secret;
+                    //FirstKeyHiddenField.Value = secret;
+                    Session["Secret"] = secret;
                     MultiView1.ActiveViewIndex = 2;
                 }
                                 
@@ -72,7 +75,9 @@ namespace DemoTOTP
 
         protected void TOTPButton_Click(object sender, EventArgs e)
         {
-            var secret = new AESCryptoProvider().Decrypt(FirstKeyHiddenField.Value);
+            //var secret = new AESCryptoProvider().Decrypt(FirstKeyHiddenField.Value);
+            //var secret = FirstKeyHiddenField.Value;
+            var secret = Session["Secret"]?.ToString();
             var base32Bytes = Base32Encoding.ToBytes(secret);
             var totp = new Totp(base32Bytes);
             if (totp.VerifyTotp(TOTPTextBox.Text, out _, new VerificationWindow(1, 1)))
@@ -89,7 +94,9 @@ namespace DemoTOTP
 
         protected void TOTPButton2_Click(object sender, EventArgs e)
         {
-            var secret = new AESCryptoProvider().Decrypt(FirstKeyHiddenField.Value);
+            //  var secret = new AESCryptoProvider().Decrypt(FirstKeyHiddenField.Value);
+            //var secret = FirstKeyHiddenField.Value;
+            var secret = Session["Secret"]?.ToString();
             var base32Bytes = Base32Encoding.ToBytes(secret);
             var totp = new Totp(base32Bytes);
             if (totp.VerifyTotp(TOTPTextBox2.Text, out _, new VerificationWindow(1, 1)))
